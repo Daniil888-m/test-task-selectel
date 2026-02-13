@@ -1,16 +1,17 @@
 <div class="layout">
 
-  <!-- Верхняя панель -->
+
   <header class="topbar">
     <div class="topbar__left">
       <span class="topbar__label">Раздел:</span>
-      <span class="topbar__section">Лендинг</span>
-      <!-- сюда подставишь activeSection.title -->
+      <span class="topbar__section">{{currentItems().title}}</span>
+
+
     </div>
 
     <div class="topbar__right">
-      <span>Выбрано пунктов: <strong>0</strong></span>
-      <span>Общее значение: <strong>0 ₽</strong></span>
+      <span>Выбрано пунктов: <strong>{{itemsCountService.selectedCount()}}</strong></span>
+      <span>Общее значение: <strong>{{itemsCountService.selectedPrice()}} ₽</strong></span>
     </div>
   </header>
 
@@ -20,7 +21,7 @@
     <aside class="sidebar">
       <div class="sidebar__title">Меню</div>
 
-      @for(section of items();track section.id) {
+      @for(section of items(); track section.id) {
 
       <button class="sidebar__item" [class.sidebar__item--active]="currentCategory() === section.id" (click)="changeCategory(section.id)">
         {{section.title}}
@@ -31,15 +32,15 @@
 
 
     <main class="content">
-      <form class="form" [formGroup]="form()">
+      <form class="form" [formGroup]="form">
 
         <div class="list" formArrayName="items">
 
 
           @for(item of currentItems().items; track item.id) {
-          <label class="item">
+          <label class="item" [formGroupName]="$index">
             <div class="item__left">
-              <input type="checkbox" class="checkbox" [formControlName]="$index" />
+              <input type="checkbox" class="checkbox" formControlName="selected" />
             </div>
 
             <div class="item__body">

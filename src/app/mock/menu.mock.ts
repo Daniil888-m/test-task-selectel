@@ -1,8 +1,14 @@
 export interface MenuItem {
   id: string;
-  title: string;     
+  title: string;
   value: number;
   hint?: string;
+}
+
+export interface selectableMenuItem{
+  selected: boolean;
+  value: number,
+  id: string
 }
 
 export interface MenuSection {
