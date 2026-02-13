@@ -1,0 +1,75 @@
+<div class="layout">
+
+  <!-- Верхняя панель -->
+  <header class="topbar">
+    <div class="topbar__left">
+      <span class="topbar__label">Раздел:</span>
+      <span class="topbar__section">Лендинг</span>
+      <!-- сюда подставишь activeSection.title -->
+    </div>
+
+    <div class="topbar__right">
+      <span>Выбрано пунктов: <strong>0</strong></span>
+      <span>Общее значение: <strong>0 ₽</strong></span>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <!-- Левое меню -->
+    <aside class="sidebar">
+      <div class="sidebar__title">Меню</div>
+
+      <!-- ngFor по sections -->
+      <button class="sidebar__item sidebar__item--active">
+        Лендинг
+      </button>
+
+      <button class="sidebar__item">
+        Корпоративный сайт
+      </button>
+
+      <button class="sidebar__item">
+        Интернет-магазин
+      </button>
+
+      <button class="sidebar__item">
+        Мобильное приложение
+      </button>
+    </aside>
+
+    <!-- Правая часть -->
+    <main class="content">
+      <form class="form" [formGroup]="form()">
+
+        <div class="list" formArrayName="items">
+
+
+          @for(item of currentItems().items; track $index) {
+          <label class="item">
+            <div class="item__left">
+              <input type="checkbox" class="checkbox" [formControlName]="$index" />
+            </div>
+
+            <div class="item__body">
+              <div class="item__row">
+                <span class="item__title">{{item.title}}</span>
+                <span class="item__value">{{item.value}} ₽</span>
+              </div>
+
+              <div class="item__hint">
+                {{item.hint}}
+              </div>
+            </div>
+          </label>
+
+          }
+
+
+        </div>
+
+      </form>
+    </main>
+
+  </div>
+</div>
