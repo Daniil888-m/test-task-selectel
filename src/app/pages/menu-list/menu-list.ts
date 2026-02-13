@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { MENU_SECTIONS, MenuSection } from '../../mock/menu.mock';
 
@@ -7,12 +7,13 @@ import { MENU_SECTIONS, MenuSection } from '../../mock/menu.mock';
   imports: [ReactiveFormsModule],
   templateUrl: './menu-list.html',
   styleUrl: './menu-list.css',
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class MenuList {
   private fb = inject(FormBuilder);
-  private currentCategory = signal<string>('landing');
-  private items = signal<MenuSection[]>(MENU_SECTIONS);
 
+  protected currentCategory = signal<string>('landing');
+  protected items = signal<MenuSection[]>(MENU_SECTIONS);
   protected currentItems = computed(() => this.items().find((item) => item.id === this.currentCategory()) ?? this.items()[0]);
 
   protected form = computed(() => this.fb.group({
@@ -21,4 +22,8 @@ export class MenuList {
     )
   }
   ));
+
+  protected changeCategory(newCategory: string):void {
+    this.currentCategory.set(newCategory);
+  }
 }
